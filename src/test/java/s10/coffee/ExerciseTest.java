@@ -1,6 +1,7 @@
 package s10.coffee;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
@@ -30,7 +31,7 @@ class ExerciseTest {
 
     /*
      * 2. State. The shop now lets you cancel while your drink is being made, but not once it
-     *    is ready. Change one line of Status.
+     *    is ready. Add one method to one class in Order.java.
      */
     @Disabled("Exercise 2")
     @Test
@@ -38,7 +39,7 @@ class ExerciseTest {
         var preparing = new Till().newOrder();
         preparing.advance();
         preparing.cancel();
-        assertEquals(Status.CANCELLED, preparing.status());
+        assertInstanceOf(Cancelled.class, preparing.status());
 
         var ready = new Till().newOrder();
         ready.advance();

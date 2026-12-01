@@ -1,6 +1,7 @@
 package s10.coffee;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
@@ -40,7 +41,7 @@ class CoffeeShopTest {
         var order = new Till().newOrder();
         order.advance();
         order.advance();
-        assertEquals(Status.READY, order.status());
+        assertInstanceOf(Ready.class, order.status());
     }
 
     @Test
@@ -54,13 +55,13 @@ class CoffeeShopTest {
     @Test
     void thePickupScreenHearsEveryChange() {                          // Observer
         var order = new Till().newOrder();
-        List<Status> screen = new ArrayList<>();
-        Runnable unsubscribe = order.onChange(o -> screen.add(o.status()));
+        List<String> screen = new ArrayList<>();
+        Runnable unsubscribe = order.onChange(o -> screen.add(o.status().toString()));
         order.advance();
         order.advance();
         unsubscribe.run();
         order.advance();
-        assertEquals(List.of(Status.PREPARING, Status.READY), screen);
+        assertEquals(List.of("Preparing", "Ready"), screen);
     }
 
     @Test

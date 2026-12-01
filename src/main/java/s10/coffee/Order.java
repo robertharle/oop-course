@@ -5,28 +5,40 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * State: each status knows what may come next. A constant with a body is an object of its own
- * anonymous subclass of {@code Status}, so {@code next()} and {@code cancel()} are dispatched on
- * the current status (Lectures 4 and 5), and no method needs a switch.
+ * State: each status is an object that knows what may come next. Each subclass overrides only
+ * the moves it allows, so {@code next()} and {@code cancel()} are dispatched on the current
+ * status (Lectures 4 and 5), and no method needs a switch.
  */
-enum Status {
-    PLACED    { Status next()   { return PREPARING; }
-                Status cancel() { return CANCELLED; } },
-    PREPARING { Status next()   { return READY; } },
-    READY     { Status next()   { return COLLECTED; } },
-    COLLECTED,
-    CANCELLED;
-
+abstract class Status {
     Status next()   { throw new IllegalStateException(this + " is final"); }
     Status cancel() { throw new IllegalStateException("too late"); }
+
+    @Override public String toString() { return getClass().getSimpleName(); }
 }
+
+class Placed extends Status {
+    @Override Status next()   { return new Preparing(); }
+    @Override Status cancel() { return new Cancelled(); }
+}
+
+class Preparing extends Status {
+    @Override Status next() { return new Ready(); }
+}
+
+class Ready extends Status {
+    @Override Status next() { return new Collected(); }
+}
+
+class Collected extends Status { }
+
+class Cancelled extends Status { }
 
 /** Lecture 10: one customer's order. Its status is a State; anyone can observe it (Observer). */
 class Order {
     private final int number;
     private final List<Item> items = new ArrayList<>();
     private final List<Consumer<Order>> listeners = new ArrayList<>();
-    private Status status = Status.PLACED;
+    private Status status = new Placed();
 
     Order(int number) { this.number = number; }
 
