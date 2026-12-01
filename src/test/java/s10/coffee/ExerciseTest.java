@@ -17,8 +17,8 @@ class ExerciseTest {
 
     /*
      * 1. Decorator. Add a record Large to Item.java that wraps any item, adds 20% to its price
-     *    and puts "Large " in front of its name. Then uncomment the test. The compiler will
-     *    show you two more places to change. Why does it know about them?
+     *    and puts "Large " in front of its name. Then uncomment the test. Nothing else in the
+     *    shop should need to change: why not?
      */
     @Disabled("Exercise 1")
     @Test
@@ -26,7 +26,6 @@ class ExerciseTest {
         // Item big = new Large(new Extra(flatWhite, "oat milk", 40));
         // assertEquals(408, big.price());
         // assertEquals("Large Flat white + oat milk", big.name());
-        // assertEquals(1, Cups.cups(big));
     }
 
     /*
@@ -48,7 +47,7 @@ class ExerciseTest {
     }
 
     /*
-     * 3. Stretch: Visitor or switch. Write static String receipt(Item item) in a new class
+     * 3. Stretch: Composite. Write static String receipt(Item item) in a new class
      *    Receipt: one line per item, "name price", with a meal deal's contents indented by two
      *    spaces under it. Prices as pence for now.
      */

@@ -2,7 +2,6 @@ package s10.coffee;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * State: each status is an object that knows what may come next. Each subclass overrides only
@@ -33,11 +32,16 @@ class Collected extends Status { }
 
 class Cancelled extends Status { }
 
+/** Observer: anything that wants to hear when an order's status changes. */
+interface OrderListener {
+    void statusChanged(Order order);
+}
+
 /** Lecture 10: one customer's order. Its status is a State; anyone can observe it (Observer). */
 class Order {
     private final int number;
     private final List<Item> items = new ArrayList<>();
-    private final List<Consumer<Order>> listeners = new ArrayList<>();
+    private final List<OrderListener> listeners = new ArrayList<>();
     private Status status = new Placed();
 
     Order(int number) { this.number = number; }
@@ -51,14 +55,12 @@ class Order {
     void advance() { setStatus(status.next()); }
     void cancel()  { setStatus(status.cancel()); }
 
-    /** Observer: subscribe, and get back a way to unsubscribe (Lecture 6: lapsed listeners). */
-    Runnable onChange(Consumer<Order> listener) {
-        listeners.add(listener);
-        return () -> listeners.remove(listener);
-    }
+    /** Observer: anyone can listen, and the order never knows who. */
+    void addListener(OrderListener l)    { listeners.add(l); }
+    void removeListener(OrderListener l) { listeners.remove(l); }   // Lecture 6: lapsed listeners
 
     private void setStatus(Status s) {
         status = s;
-        for (var l : List.copyOf(listeners)) l.accept(this);   // a copy, in case one unsubscribes (Lecture 7)
+        for (var l : List.copyOf(listeners)) l.statusChanged(this);   // a copy, in case one unsubscribes (Lecture 7)
     }
 }

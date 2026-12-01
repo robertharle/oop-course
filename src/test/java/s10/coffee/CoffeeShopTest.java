@@ -56,20 +56,13 @@ class CoffeeShopTest {
     void thePickupScreenHearsEveryChange() {                          // Observer
         var order = new Till().newOrder();
         List<String> screen = new ArrayList<>();
-        Runnable unsubscribe = order.onChange(o -> screen.add(o.status().toString()));
+        OrderListener screenListener = o -> screen.add(o.status().toString());
+        order.addListener(screenListener);
         order.advance();
         order.advance();
-        unsubscribe.run();
+        order.removeListener(screenListener);
         order.advance();
         assertEquals(List.of("Preparing", "Ready"), screen);
-    }
-
-    @Test
-    void visitorAndSwitchCountTheSameCups() {                         // Visitor
-        Item deal = new MealDeal(List.of(new Extra(flatWhite, "oat milk", 40), croissant,
-                new MealDeal(List.of(flatWhite, flatWhite))));
-        assertEquals(3, deal.accept(new CupCounter()));
-        assertEquals(3, Cups.cups(deal));
     }
 
     @Test
