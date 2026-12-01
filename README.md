@@ -61,7 +61,7 @@ Some questions give you code to run, test or fix. To save you typing it in, it i
 | 7 | `s07/iteration/RemoveEvens`, `s07/methodrefs/StringUtils`, `s07/books/Books` | |
 | 8 | `s08/rawtypes/Inventory` | |
 | 9 | `s09/optional/Directory`, `s09/swallow/Config`, `s09/tdd/Durations` | `Durations` is empty: write its tests first |
-| 10 | `s10/apples/Apples` | |
+| 10 | `s10/apples/Apples`, `s10/coffee` (the lecture's coffee shop) and its tests | `ExerciseTest` is the Lecture 10 exercise, switched off with `@Disabled` |
 
 For every other question, add a new package or class wherever it makes sense.
 
